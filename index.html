@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портал финансового контроля закупок - вход в систему</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --panel:#ffffff;
+      --line:#dbe3ef;
+      --text:#18324a;
+      --muted:#62758a;
+      --accent:#1f4f82;
+      --accent2:#2e6aa6;
+      --soft:#eef4fb;
+      --good:#e9f7ef;
+      --warn:#fff4df;
+      --bad:#fdeceb;
+      --goodt:#1d6b3a;
+      --warnt:#9a6a00;
+      --badt:#9f2d22;
+      --shadow:0 8px 24px rgba(18,50,84,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    .hidden{display:none !important}
+
+    body.mobile-mode .container{width:min(100% - 14px, 760px)}
+    body.mobile-mode h1{font-size:24px}
+    body.mobile-mode .topbar{padding:16px 0}
+    body.mobile-mode .metrics{grid-template-columns:1fr}
+    body.mobile-mode .charts,
+    body.mobile-mode .two-col,
+    body.mobile-mode .create-grid,
+    body.mobile-mode .info-grid,
+    body.mobile-mode .filters,
+    body.mobile-mode .mini-grid,
+    body.mobile-mode .login-wrap{grid-template-columns:1fr}
+    body.mobile-mode .tabs{width:100%}
+    body.mobile-mode .tab{flex:1 1 calc(50% - 8px); text-align:center; padding:11px 12px}
+    body.mobile-mode .session-strip,
+    body.mobile-mode .topbar-inner{flex-direction:column; align-items:flex-start}
+    body.mobile-mode .login-left,
+    body.mobile-mode .login-right,
+    body.mobile-mode .section-card,
+    body.mobile-mode .chart-card,
+    body.mobile-mode .top-customers{padding:16px}
+    body.mobile-mode .bars{height:220px; gap:10px}
+    body.mobile-mode .bar-lbl{font-size:11px}
+    body.mobile-mode .donut{width:190px;height:190px}
+    body.mobile-mode .donut::after{inset:32px}
+    .overview-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-bottom:20px;
+    }
+
+    .admin-banner{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #d5e3f4;
+      background:var(--soft);
+      color:#365676;
+      font-size:13px;
+      line-height:1.6;
+    }
+    .status-select{
+      min-width:180px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+      color:var(--text);
+      font-size:14px;
+    }
+    .review-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:18px;
+    }
+    .review-list{
+      display:grid;
+      gap:12px;
+    }
+    .review-item{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      background:#fff;
+      cursor:pointer;
+    }
+    .review-item.active{
+      border-color:#b9d1ea;
+      box-shadow:var(--shadow);
+      background:#f8fbff;
+    }
+    .review-head{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:8px;
+    }
+    .review-title{
+      font-weight:800;
+      line-height:1.45;
+    }
+    .review-meta{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .empty-box{
+      border:1px dashed #cbd8e6;
+      border-radius:14px;
+      padding:18px;
+      color:var(--muted);
+      background:#fbfcfe;
+      line-height:1.6;
+    }
+    body.mobile-mode .review-grid{grid-template-columns:1fr}
+
+    body.mobile-mode{overflow-x:hidden}
+    body.mobile-mode .wrap{padding:14px 0 24px}
+    body.mobile-mode .overview-grid{grid-template-columns:1fr}
+    body.mobile-mode .topnav{padding:8px; border-radius:14px}
+    body.mobile-mode .topnav-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+    body.mobile-mode .navbtn{width:100%; min-width:0; font-size:13px; line-height:1.25; padding:10px 8px}
+    body.mobile-mode .section-title{font-size:20px}
+    body.mobile-mode .section-subtitle{font-size:13px}
+    body.mobile-mode .metric .value{font-size:24px}
+    body.mobile-mode table{display:block; width:100%; overflow-x:auto; white-space:nowrap}
+    body.mobile-mode thead th,
+    body.mobile-mode tbody td{padding:12px 10px; font-size:13px}
+    body.mobile-mode .login-shell{padding:10px}
+    body.mobile-mode .login-wrap{width:100%; max-width:100%; gap:12px}
+    body.mobile-mode .login-left{display:none}
+    body.mobile-mode .login-right{padding:16px; max-height:calc(100vh - 20px); overflow:auto}
+    body.mobile-mode .panel-title{font-size:22px}
+    body.mobile-mode .panel-sub{font-size:13px}
+    body.mobile-mode .field{margin-bottom:12px}
+    body.mobile-mode input,
+    body.mobile-mode select,
+    body.mobile-mode textarea{font-size:16px; padding:12px}
+    body.mobile-mode .btn{padding:11px 14px; font-size:14px}
+    body.mobile-mode .donut-wrap{gap:16px; min-height:auto}
+
+    body.mobile-mode #control .charts{grid-template-columns:1fr}
+    body.mobile-mode #control .chart-card{padding:14px}
+    body.mobile-mode #control .bars{
+      height:180px;
+      gap:8px;
+      padding:8px 2px 0;
+      overflow-x:auto;
+      overflow-y:hidden;
+      align-items:flex-end;
+    }
+    body.mobile-mode #control .bar-wrap{
+      min-width:72px;
+      flex:0 0 72px;
+    }
+    body.mobile-mode #control .bar{
+      max-width:64px;
+      margin:0 auto 8px;
+    }
+    body.mobile-mode #control .bar-val{font-size:11px}
+    body.mobile-mode #control .bar-lbl{
+      font-size:10px;
+      line-height:1.15;
+      word-break:break-word;
+      white-space:normal;
+    }
+    body.mobile-mode #control .donut-wrap{
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      min-height:auto;
+    }
+    body.mobile-mode #control .legend{width:100%}
+    body.mobile-mode #control .legend-item{font-size:13px}
+
+    body.mobile-mode #loginScreen .login-right{
+      width:100%;
+      max-width:100%;
+      max-height:calc(100vh - 12px);
+      overflow:auto;
+      padding:14px;
+    }
+    body.mobile-mode #loginScreen .card{
+      border-radius:14px;
+    }
+    body.mobile-mode #control .review-grid,
+    body.mobile-mode #control .charts{
+      grid-template-columns:1fr;
+    }
+    .container{
+      width:min(1240px, calc(100% - 32px));
+      margin:0 auto;
+    }
+    .topbar{
+      background:linear-gradient(135deg,var(--accent),#163a5f);
+      color:#fff;
+      padding:22px 0;
+      box-shadow:var(--shadow);
+    }
+    .topbar-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:center;
+    }
+    .eyebrow{
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      opacity:.92;
+      margin-bottom:8px;
+      font-weight:700;
+    }
+    h1{margin:0;font-size:32px;line-height:1.15}
+    .demo-badge{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:999px;
+      padding:10px 16px;
+      font-weight:600;
+      white-space:nowrap;
+    }
+
+    .topbar-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .topbar-btn{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.24);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .topbar-btn:hover{
+      background:rgba(255,255,255,.2);
+    }
+
+    /* LOGIN */
+    .login-shell{
+      position:fixed;
+      inset:0;
+      z-index:1000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px 16px;
+      background:rgba(13, 28, 44, 0.42);
+      backdrop-filter:blur(4px);
+    }
+    .login-wrap{
+      width:min(1120px, 100%);
+      display:grid;
+      grid-template-columns: 1fr 440px;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .login-left{
+      padding:34px;
+      background:linear-gradient(160deg,#1f4f82 0%, #173a5d 100%);
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+    .login-left:before{
+      content:"";
+      position:absolute;
+      right:-70px;
+      top:-70px;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+    }
+    .login-left:after{
+      content:"";
+      position:absolute;
+      left:-40px;
+      bottom:-40px;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:rgba(255,255,255,.05);
+    }
+    .login-left h2{
+      margin:0 0 10px;
+      font-size:34px;
+      line-height:1.15;
+      position:relative;
+      z-index:1;
+    }
+    .login-left p{
+      position:relative;
+      z-index:1;
+      color:rgba(255,255,255,.9);
+      line-height:1.7;
+      margin:0 0 18px;
+    }
+    .feature-list{
+      position:relative;
+      z-index:1;
+      display:grid;
+      gap:12px;
+      margin-top:22px;
+    }
+    .feature-item{
+      padding:14px 16px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:14px;
+      background:rgba(255,255,255,.08);
+      line-height:1.6;
+    }
+    .feature-item strong{display:block;margin-bottom:4px}
+    .login-right{
+      padding:26px;
+      max-height:calc(100vh - 60px);
+      overflow:auto;
+    }
+    .panel-title{
+      margin:0 0 8px;
+      font-size:26px;
+      font-weight:800;
+    }
+    .panel-sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .field{margin-bottom:14px}
+    .label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      font-weight:700;
+      color:#334d68;
+    }
+    input, select, textarea{
+      width:100%;
+      padding:13px 14px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      font-size:14px;
+      background:#fff;
+      color:var(--text);
+      outline:none;
+      font-family:inherit;
+    }
+    textarea{min-height:104px; resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      border-color:var(--accent2);
+      box-shadow:0 0 0 3px rgba(46,106,166,.12);
+    }
+    .btn{
+      padding:12px 16px;
+      border-radius:12px;
+      font-weight:700;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+    }
+    .btn.soft{
+      background:var(--soft);
+      border-color:#d5e3f4;
+      color:var(--accent);
+    }
+    .note{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:12px;
+      font-size:13px;
+      line-height:1.6;
+    }
+    .note.info{background:var(--soft); color:#3d5c77; border:1px solid #d9e7f6}
+    .note.error{background:var(--bad); color:var(--badt); border:1px solid #f1c9c5}
+    .note.success{background:var(--good); color:var(--goodt); border:1px solid #cfe6d6}
+
+    /* APP */
+    .wrap{padding:28px 0 34px}
+    .session-strip{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+      padding:16px 18px;
+    }
+    .session-user{
+      font-weight:800;
+      font-size:18px;
+      margin-bottom:6px;
+    }
+    .session-meta{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+    .session-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .small-badge{
+      display:inline-block;
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      background:var(--soft);
+      color:#365676;
+      border:1px solid #d5e3f4;
+    }
+
+    .metrics{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-bottom:20px;
+    }
+    .metric{padding:20px}
+    .metric .label-lite{color:var(--muted);font-size:14px;margin-bottom:10px}
+    .metric .value{font-size:30px;font-weight:800;margin-bottom:6px}
+    .metric .sub{color:var(--muted);font-size:13px}
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:6px;
+      width:max-content;
+      margin-bottom:18px;
+      box-shadow:var(--shadow);
+      flex-wrap:wrap;
+    }
+    .tab{
+      border:none;
+      background:transparent;
+      color:var(--text);
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .tab.active{
+      background:var(--accent);
+      color:#fff;
+    }
+    .section{display:none}
+    .section.active{display:block}
+    .section-card{padding:20px}
+    .section-title{font-size:24px;font-weight:800;margin:0 0 6px}
+    .section-subtitle{color:var(--muted);margin:0 0 18px;font-size:14px}
+    .filters{
+      display:grid;
+      grid-template-columns:1fr 240px;
+      gap:12px;
+      margin-bottom:16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:#fff;
+    }
+    thead th{
+      text-align:left;
+      font-size:13px;
+      color:#395068;
+      background:var(--soft);
+      padding:14px 12px;
+      border-bottom:1px solid var(--line);
+    }
+    tbody td{
+      padding:14px 12px;
+      border-bottom:1px solid #edf2f7;
+      vertical-align:top;
+      font-size:14px;
+    }
+    tbody tr{cursor:pointer}
+    tbody tr:hover{background:#f8fbff}
+
+    .badge{
+      display:inline-block;
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      border:1px solid transparent;
+      white-space:nowrap;
+    }
+    .status-run{background:#eaf2ff;color:#204f97;border-color:#cfe0ff}
+    .status-done{background:var(--good);color:var(--goodt);border-color:#cfe9d7}
+    .status-closed{background:#f0f3f7;color:#516274;border-color:#dbe3ef}
+    .status-review{background:#f2ebff;color:#6c40aa;border-color:#e2d6ff}
+    .status-blocked{background:#fdeceb;color:#9f2d22;border-color:#f2cbc8}
+    .risk-low{background:var(--good);color:var(--goodt);border-color:#cfe9d7}
+    .risk-mid{background:var(--warn);color:var(--warnt);border-color:#f0dfb3}
+    .risk-high{background:var(--bad);color:var(--badt);border-color:#f2cbc8}
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:18px;
+    }
+    .info-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:16px;
+    }
+    .info{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fff;
+    }
+    .info .k{color:var(--muted);font-size:13px;margin-bottom:8px}
+    .info .v{font-size:15px;font-weight:700;line-height:1.45}
+    .desc{
+      margin-top:14px;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:var(--soft);
+      line-height:1.6;
+      color:#45607a;
+      font-size:14px;
+    }
+    .control-box{
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fff;
+      margin-bottom:12px;
+    }
+    .control-box .k{color:var(--muted);font-size:13px;margin-bottom:10px}
+    .control-note{color:#486276;line-height:1.6;font-size:14px;margin-top:12px}
+
+    .charts{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .chart-card{padding:18px}
+    .chart-title{font-size:18px;font-weight:800;margin:0 0 14px}
+    .bars{
+      display:flex;
+      align-items:flex-end;
+      gap:10px;
+      height:210px;
+      padding:10px 6px 0;
+      border-top:1px dashed #d7e1ec;
+      overflow-x:auto;
+      overflow-y:hidden;
+    }
+    .bar-wrap{flex:1;text-align:center;min-width:84px}
+    .bar{
+      width:100%;
+      max-width:68px;
+      margin:0 auto 8px;
+      background:linear-gradient(180deg,#5f8fbe,var(--accent));
+      border-radius:14px 14px 0 0;
+      min-height:22px;
+      position:relative;
+      box-shadow:inset 0 -2px 0 rgba(255,255,255,.18);
+    }
+    .bar-val{font-size:11px;color:#34556f;margin-bottom:6px;font-weight:700}
+    .bar-lbl{font-size:11px;color:var(--muted);line-height:1.15;word-break:break-word;white-space:normal}
+
+    .donut-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:260px;
+      gap:28px;
+      flex-wrap:wrap;
+    }
+    .donut{
+      width:190px;height:190px;border-radius:50%;
+      background:conic-gradient(var(--accent) 0 300deg, #d7e4f3 300deg 360deg);
+      position:relative;
+    }
+    .donut::after{
+      content:"";
+      position:absolute; inset:32px;
+      background:#fff; border-radius:50%;
+      box-shadow:inset 0 0 0 1px var(--line);
+    }
+    .donut-center{
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      flex-direction:column;
+      font-weight:800;
+      z-index:1;
+      text-align:center;
+      font-size:16px;
+      color:var(--text);
+    }
+    .legend{display:grid;gap:12px}
+    .legend-item{display:flex;align-items:center;gap:10px;color:#486276;font-size:14px}
+    .dot{width:14px;height:14px;border-radius:50%}
+    .dot-blue{background:var(--accent)}
+    .dot-gray{background:#d7e4f3}
+
+    .top-customers{padding:18px}
+    .mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .mini-box{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      background:var(--soft);
+    }
+    .mini-box .k{color:var(--muted);font-size:13px;line-height:1.4;margin-bottom:10px}
+    .mini-box .v{font-weight:800;line-height:1.4}
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .create-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-bottom:16px;
+    }
+    .create-card-preview{
+      padding:16px;
+      background:var(--soft);
+      border:1px solid #d6e5f4;
+      border-radius:14px;
+      margin-top:14px;
+      line-height:1.65;
+      color:#3d5c77;
+      font-size:14px;
+    }
+
+    @media (max-width: 1100px){
+      .login-wrap,
+      .metrics,
+      .two-col,
+      .charts{grid-template-columns:1fr}
+      .mini-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 760px){
+      .topbar-inner, .session-strip{flex-direction:column; align-items:flex-start}
+      h1{font-size:26px}
+      .filters, .create-grid, .info-grid{grid-template-columns:1fr}
+      .mini-grid{grid-template-columns:1fr}
+      .container{width:min(100% - 20px, 1240px)}
+      .login-left, .login-right{padding:22px}
+    }
+  </style>
+</head>
+<body class="desktop-mode">
+<div id="loginScreen" class="login-shell hidden">
+    <div class="login-wrap">
+      <div class="card login-left">
+        <div class="eyebrow">Комитет финансов Санкт-Петербурга</div>
+        <h2>Защищённый вход в систему размещения и контроля закупок</h2>
+        <p>
+          Доступ к размещению закупочных карточек предоставляется только уполномоченным представителям органов государственной власти и исполнительных комитетов. Для входа необходимо указать ФИО, орган власти и уникальный шестизначный код доступа.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <strong>Персонализированный доступ</strong>
+            Каждый орган власти использует собственный уникальный код. Это исключает вход в систему другого комитета.
+          </div>
+          <div class="feature-item">
+            <strong>Размещение закупок от имени органа</strong>
+            После входа пользователь получает доступ к форме декларирования и размещения государственной закупки от имени своего органа.
+          </div>
+          <div class="feature-item">
+            <strong>Цифровой финансовый контроль</strong>
+            Все размещённые карточки закупок автоматически попадают в общий реестр и участвуют в аналитике портала.
+          </div>
+        </div>
+      </div>
+
+      <div class="card login-right">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><h3 class="panel-title">Вход в систему</h3><button class="btn" id="closeLoginBtn" type="button">Закрыть</button></div>
+        <p class="panel-sub">
+          Укажите данные ответственного должностного лица для доступа к внутреннему контуру размещения закупок.
+        </p>
+
+        <div class="field">
+          <label class="label" for="fullName">ФИО</label>
+          <input id="fullName" placeholder="Например: Иванов Сергей Петрович" />
+        </div>
+
+        <div class="field">
+          <label class="label" for="authoritySelect">Орган государственной власти</label>
+          <select id="authoritySelect"></select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="accessCode">Уникальный код доступа</label>
+          <input id="accessCode" maxlength="6" inputmode="numeric" placeholder="6 цифр" />
+        </div>
+
+        <div class="field" style="margin-top:6px">
+          <label style="display:flex;align-items:center;gap:10px;color:#3c5770;font-size:14px">
+            <input id="rememberSession" type="checkbox" checked style="width:auto;transform:scale(1.1)" />
+            Запомнить вход на этом устройстве
+          </label>
+        </div>
+        <button class="btn primary" style="width:100%" id="loginBtn">Войти в систему</button>
+
+        <div class="note info">
+          Формат доступа: ФИО + орган власти + индивидуальный шестизначный код.
+        </div>
+        <div id="loginMessage"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appScreen">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div>
+          <div class="eyebrow">Комитет финансов Санкт-Петербурга</div>
+          <h1>Портал финансового контроля закупок</h1>
+        </div>
+        <div class="topbar-actions"><div class="demo-badge">Открытый просмотр</div><button class="topbar-btn" id="openLoginBtn">Вход в систему</button></div>
+      </div>
+    </div>
+
+    <div class="wrap container">
+      <div class="card session-strip">
+        <div>
+          <div class="session-user" id="sessionUser">-</div>
+          <div class="session-meta" id="sessionMeta">-</div>
+        </div>
+        <div class="session-actions" id="sessionActions">
+          <span class="small-badge" id="authBadge">Уполномоченный доступ подтверждён</span>
+          <button class="btn soft" id="logoutBtn">Выйти</button>
+        </div>
+      </div>
+      <div class="topnav">
+        <div class="topnav-row">
+          <button class="navbtn active" data-tab="overview">Обзор</button>
+          <button class="navbtn" data-tab="registry">Реестр закупок</button>
+          <button class="navbtn" data-tab="card">Карточка закупки</button>
+          <button class="navbtn" data-tab="control">Аналитика и контроль</button>
+          <button class="navbtn hidden" data-tab="create" id="createNavBtn">Размещение закупки</button>
+          <button class="navbtn hidden" data-tab="review" id="reviewNavBtn">Проверка закупок</button>
+          <button class="navbtn" data-tab="feedback" id="feedbackNavBtn">Обратная связь</button>
+          <button class="navbtn hidden" data-tab="support" id="supportNavBtn">Чат поддержки</button>
+          <button class="navbtn hidden" data-tab="creator" id="creatorNavBtn">Контроль доступа</button>
+        </div>
+      </div>
+
+      <div class="tabs hidden">
+
+        <button class="tab active" data-tab="registry">Реестр закупок</button>
+        <button class="tab" data-tab="card">Карточка закупки</button>
+        <button class="tab" data-tab="control">Финансовый контроль</button>
+        <button class="tab" data-tab="create">Размещение закупки</button>
+      </div>
+
+
+      
+      <section class="section active" id="overview">
+        <div class="card section-card">
+          <h2 class="section-title">Обзор портала</h2>
+          <p class="section-subtitle">Краткая информация о назначении системы и её возможностях.</p>
+
+          <div class="mini-grid">
+            <div class="mini-box">
+              <div class="k">Назначение</div>
+              <div class="v">Портал предназначен для прозрачного размещения, просмотра и контрольного сопровождения государственных закупок.</div>
+            </div>
+            <div class="mini-box">
+              <div class="k">Для кого создан</div>
+              <div class="v">Система используется органами власти, ответственными лицами, контролёрами и пользователями, которым нужен доступ к информации о закупках.</div>
+            </div>
+            <div class="mini-box">
+              <div class="k">Что доступно пользователю</div>
+              <div class="v">Просмотр реестра, поиск карточек закупок, аналитика, обратная связь и контроль процедур в зависимости от уровня доступа.</div>
+            </div>
+            <div class="mini-box">
+              <div class="k">Что обеспечивает система</div>
+              <div class="v">Финансовую прозрачность, надзор за статусами закупок, обработку обращений и аудит действий в рамках внутреннего контроля.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section" id="registry">
+        <div class="card section-card">
+          <h2 class="section-title">Реестр закупок</h2>
+          <p class="section-subtitle">Просмотр закупочных процедур, заказчиков, поставщиков и статусов исполнения</p>
+
+          <div class="filters">
+            <input id="searchInput" placeholder="Поиск по номеру, заказчику, поставщику или предмету закупки" />
+            <select id="sectorSelect">
+              <option value="all">Все органы и сферы</option>
+            </select>
+          </div>
+
+          <div style="overflow:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>№ закупки</th>
+                  <th>Предмет закупки</th>
+                  <th>Заказчик</th>
+                  <th>Сумма</th>
+                  <th>Статус</th>
+                  <th>Риск</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="section" id="card">
+        <div class="card section-card">
+          <h2 class="section-title">Карточка закупки</h2>
+          <p class="section-subtitle">Поиск и просмотр карточки государственной закупки по её номеру.</p>
+
+          <div class="field" style="margin-bottom:14px">
+            <label class="label" for="cardSearchInput">Поиск по номеру госзакупки</label>
+            <input id="cardSearchInput" placeholder="Например: 44-2026-001" />
+          </div>
+
+          <div id="cardSearchMessage"></div>
+          <div id="cardSearchResult" class="empty-box">Введите номер госзакупки, чтобы открыть нужную карточку.</div>
+        </div>
+      </section>
+
+
+      
+      <section class="section" id="control">
+        <div class="card section-card">
+          <h2 class="section-title">Аналитика и контроль</h2>
+          <p class="section-subtitle">Сводные контрольные показатели по текущему реестру без расширенных графических визуализаций.</p>
+
+          <div class="mini-grid" id="analyticsMiniGrid"></div>
+
+          <div class="card" style="margin-top:16px; padding:16px; box-shadow:none">
+            <h3 class="chart-title" style="margin-bottom:10px">Ключевые выводы</h3>
+            <div id="analyticsSummary" class="empty-box">Сводная аналитика будет сформирована автоматически.</div>
+          </div>
+        </div>
+      </section>
+
+
+      
+      <section class="section" id="create">
+        <div class="card section-card">
+          <h2 class="section-title">Размещение закупки</h2>
+          <p class="section-subtitle">
+            Форма декларирования государственной закупки. Размещение выполняется от имени органа власти, под которым осуществлён вход в систему.
+          </p>
+
+          <div class="note info" id="placementAuthorityNote"></div>
+
+          <div class="create-grid">
+            <div class="field">
+              <label class="label" for="purchaseTitle">Наименование закупки</label>
+              <input id="purchaseTitle" placeholder="Например: Поставка оборудования для учреждений" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="purchaseSupplier">Поставщик / исполнитель</label>
+              <input id="purchaseSupplier" placeholder="Например: ООО «НеваТехСервис»" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="purchaseAmount">Сумма расходов, руб.</label>
+              <input id="purchaseAmount" inputmode="numeric" placeholder="Например: 125000000" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="purchaseDate">Дата размещения / расходования</label>
+              <input id="purchaseDate" placeholder="Например: 25 апреля 2026 года" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="purchaseMethod">Способ закупки</label>
+              <select id="purchaseMethod">
+                <option>Электронный аукцион</option>
+                <option>Открытый конкурс</option>
+                <option>Конкурс</option>
+                <option>Запрос котировок</option>
+                <option>Закупка у единственного поставщика</option>
+              </select>
+            </div>
+
+            <div class="field" style="grid-column:1 / -1">
+              <label class="label" for="purchaseFunding">Источник финансирования</label>
+              <input id="purchaseFunding" placeholder="Например: Бюджет Санкт-Петербурга" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="purchaseDescription">Описание закупки</label>
+            <textarea id="purchaseDescription" placeholder="Кратко укажите предмет закупки, цель и характер расходов"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="submitPurchaseBtn">Разместить закупку</button>
+            <button class="btn" id="clearPurchaseBtn">Очистить форму</button>
+          </div>
+
+          <div id="createMessage"></div>
+          <div class="create-card-preview" id="createPreview">
+            После размещения закупка автоматически появится в реестре, карточке и аналитике финансового контроля.
+          </div>
+        </div>
+      </section>
+
+
+      
+      <section class="section" id="feedback">
+        <div class="card section-card">
+          <h2 class="section-title">Обратная связь</h2>
+          <p class="section-subtitle">Раздел для обращения в поддержку по вопросам доступа, работы сайта или размещения закупок.</p>
+          <div class="field">
+            <label class="label" for="feedbackName">ФИО</label>
+            <input id="feedbackName" placeholder="Ваше ФИО" />
+          </div>
+
+          <div class="field">
+            <label class="label" for="feedbackTopic">Тема обращения</label>
+            <input id="feedbackTopic" placeholder="Кратко укажите тему вопроса" />
+          </div>
+
+          <div class="field">
+            <label class="label" for="feedbackText">Сообщение</label>
+            <textarea id="feedbackText" placeholder="Опишите проблему, вопрос или предложение"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="sendFeedbackBtn">Отправить обращение</button>
+          </div>
+
+          <div id="feedbackMessage"></div>
+
+          <div class="card" style="margin-top:16px; padding:16px; box-shadow:none">
+            <h3 class="chart-title" style="margin-bottom:12px">Мои обращения</h3>
+            <div class="review-grid">
+              <div>
+                <div class="review-list" id="myFeedbackList"></div>
+              </div>
+              <div>
+                <div id="myFeedbackPanel" class="empty-box">Здесь будут отображаться ваши обращения и ответы поддержки.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="support">
+        <div class="card section-card">
+          <h2 class="section-title">Чат поддержки</h2>
+          <p class="section-subtitle">Внутренний чат обработки обращений. Ответы привязываются к конкретному профилю заявителя или к конкретному гостевому обращению. Доступен только Комитету финансов и создателю сайта.</p>
+
+          <div class="review-grid">
+            <div>
+              <div class="review-list" id="supportTicketsList"></div>
+            </div>
+            <div class="card" style="padding:16px; box-shadow:none">
+              <h3 class="chart-title" style="margin-bottom:12px">Диалог по обращению</h3>
+              <div id="supportChatPanel" class="empty-box">Выберите обращение из списка слева.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="section" id="review">
+        <div class="card section-card">
+          <h2 class="section-title">Проверка закупок</h2>
+          <p class="section-subtitle">Раздел доступен только пользователям с административными полномочиями. Здесь осуществляется надзорная проверка размещённых закупок и изменение их статусов.</p>
+          <div class="admin-banner" id="adminBanner">
+            Только администратор может просматривать и утверждать закупки в этом разделе.
+          </div>
+
+          <div class="review-grid" style="margin-top:16px">
+            <div>
+              <div class="review-list" id="reviewList"></div>
+            </div>
+            <div class="card" style="padding:16px; box-shadow:none">
+              <h3 class="chart-title" style="margin-bottom:12px">Карточка проверки</h3>
+              <div id="reviewPanel" class="empty-box">Выберите закупку из списка для проверки и изменения её статуса.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section" id="creator">
+        <div class="card section-card">
+          <h2 class="section-title">Контроль доступа</h2>
+          <p class="section-subtitle">Закрытый раздел с расширенными полномочиями контроля. Доступен только создателю сайта.</p>
+          <div class="admin-banner" id="creatorBanner">
+            Раздел доступен только пользователю с правами создателя сайта.
+          </div>
+
+          <div class="review-grid" style="margin-top:16px">
+            <div>
+              <div class="review-list" id="creatorUsersList"></div>
+            </div>
+            <div class="card" style="padding:16px; box-shadow:none">
+              <h3 class="chart-title" style="margin-bottom:12px">Профиль доступа</h3>
+              <div id="creatorPanel" class="empty-box">Выберите профиль для блокировки или разблокировки доступа.</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px; padding:16px; box-shadow:none">
+            <h3 class="chart-title" style="margin-bottom:12px">Аудит действий и посещений</h3>
+            <div class="mini-grid" id="auditStatsGrid" style="margin-bottom:14px"></div>
+            <div id="auditLogList" class="review-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const authorities = [
+      { name: 'Комитет финансов Санкт-Петербурга', code: '482195', isAdmin: true, isCreator: false, visible: true },
+      { name: 'Комитет по физической культуре и спорту', code: '613842', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет по строительству и ЖКХ', code: '274561', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет Здравоохранения', code: '607341', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет по вопросам ПБ и защиты населения', code: '358267', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет по вопросам законности, правопорядка, безопасности', code: '741953', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет образования', code: '358924', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет Культуры', code: '526174', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет по транспорту', code: '719205', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Архивный Комитет', code: '864210', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет по тарифам', code: '193685', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет по социальной политике', code: '293674', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Комитет по информатизации и связи', code: '956418', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Правительство СПб', code: '531842', isAdmin: true, isCreator: false, visible: true },
+      { name: 'Администрация Губернатора', code: '214763', isAdmin: false, isCreator: false, visible: true },
+      { name: 'Законодательное Собрание', code: '675128', isAdmin: false, isCreator: false, visible: true },
+
+      { name: 'Комитет финансов Санкт-Петербурга', code: '904771', isAdmin: true, isCreator: true, visible: false }
+    ];
+
+    const purchases = [];
+
+    let selectedId = null;
+    let filtered = [...purchases];
+    let session = null;
+    let reviewSelectedId = null;
+
+    const rub = n => new Intl.NumberFormat('ru-RU', {style:'currency', currency:'RUB', maximumFractionDigits:0}).format(Number(n) || 0);
+    const statusClass = s => ({
+      'Исполняется':'status-run',
+      'Заключён':'status-closed',
+      'Исполнен':'status-done',
+      'На рассмотрении':'status-review',
+      'Заблокирована':'status-blocked'
+    }[s] || 'status-closed');
+    const riskClass = s => ({
+      'Низкий':'risk-low',
+      'Средний':'risk-mid',
+      'Высокий':'risk-high'
+    }[s] || 'risk-mid');
+
+    function showMessage(elId, text, type){
+      const el = document.getElementById(elId);
+      el.innerHTML = text ? `<div class="note ${type}" style="margin-top:14px">${text}</div>` : '';
+    }
+
+    function fillAuthorities(){
+      const select = document.getElementById('authoritySelect');
+      authorities.filter(a => a.visible !== false).forEach(a => {
+        const option = document.createElement('option');
+        option.value = a.name;
+        option.textContent = a.name;
+        select.appendChild(option);
+      });
+    }
+
+    function fillSectorFilter(){
+      const select = document.getElementById('sectorSelect');
+      select.innerHTML = '<option value="all">Все органы и сферы</option>';
+      const values = new Set();
+      authorities.filter(a => a.visible !== false).forEach(x => values.add(x.name));
+      purchases.forEach(x => values.add(x.customer));
+      [...values].sort().forEach(v => {
+        const o = document.createElement('option');
+        o.value = v; o.textContent = v;
+        select.appendChild(o);
+      });
+    }
+
+    function applyFilters(){
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sector = document.getElementById('sectorSelect').value;
+      filtered = purchases.filter(item => {
+        const matchQ =
+          item.id.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.customer.toLowerCase().includes(q) ||
+          item.supplier.toLowerCase().includes(q);
+        const matchS = sector === 'all' ? true : (item.customer === sector);
+        return matchQ && matchS;
+      });
+      if (!filtered.find(x => x.id === selectedId) && filtered[0]) selectedId = filtered[0].id;
+      renderAll();
+    }
+
+    function renderMetrics(){
+      const map = {
+        mTotal: rub(filtered.reduce((a,b)=>a+b.amount,0)),
+        mCount: filtered.length,
+        mRisk: filtered.filter(x => x.risk === 'Высокий').length,
+        mSingle: filtered.filter(x => x.singleSupplier).length
+      };
+      Object.entries(map).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      });
+    }
+
+    function renderTable(){
+      const tb = document.getElementById('tableBody');
+      tb.innerHTML = '';
+      if (!filtered.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#62758a;padding:18px">В реестре пока нет размещённых закупок.</td></tr>';
+        return;
+      }
+      filtered.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${item.id}</strong></td>
+          <td>${item.title}</td>
+          <td>${item.customer}</td>
+          <td>${rub(item.amount)}</td>
+          <td><span class="badge ${statusClass(item.status)}">${item.status}</span></td>
+          <td><span class="badge ${riskClass(item.risk)}">${item.risk}</span></td>
+        `;
+        tr.onclick = () => {
+          logAudit('Открытие карточки из реестра', item.id);
+          selectedId = item.id;
+          const csi = document.getElementById('cardSearchInput');
+          const csm = document.getElementById('cardSearchMessage');
+          if (csi) csi.value = item.id;
+          if (csm) csm.innerHTML = '';
+          renderCard();
+          activateTab('card');
+        };
+        tb.appendChild(tr);
+      });
+    }
+
+
+    function searchCardById(){
+      const input = document.getElementById('cardSearchInput');
+      const msg = document.getElementById('cardSearchMessage');
+      const result = document.getElementById('cardSearchResult');
+      if (!input || !result) return;
+
+      const query = input.value.trim().toLowerCase();
+      if (!query) {
+        msg.innerHTML = '';
+        result.className = 'empty-box';
+        result.textContent = 'Введите номер госзакупки, чтобы открыть нужную карточку.';
+        return;
+      }
+
+      const found = purchases.find(item => item.id.toLowerCase() === query);
+      if (!found) {
+        msg.innerHTML = '<div class="note error" style="margin-bottom:12px">Карточка с таким номером госзакупки не найдена.</div>';
+        result.className = 'empty-box';
+        result.textContent = 'По указанному номеру госзакупка не найдена.';
+        return;
+      }
+
+      selectedId = found.id;
+      msg.innerHTML = '<div class="note success" style="margin-bottom:12px">Карточка закупки найдена и открыта.</div>';
+      result.className = '';
+      result.innerHTML = `
+        <div style="font-size:26px;font-weight:800;line-height:1.3;margin-bottom:6px">${found.title}</div>
+        <div style="color:var(--muted);font-size:14px;margin-bottom:14px">Номер закупки: ${found.id}</div>
+        <div class="info-grid">
+          <div class="info"><div class="k">Дата публикации</div><div class="v">${found.date}</div></div>
+          <div class="info"><div class="k">Заказчик</div><div class="v">${found.customer}</div></div>
+          <div class="info"><div class="k">Поставщик</div><div class="v">${found.supplier}</div></div>
+          <div class="info"><div class="k">Способ закупки</div><div class="v">${found.method}</div></div>
+          <div class="info"><div class="k">Источник финансирования</div><div class="v">${found.funding}</div></div>
+          <div class="info"><div class="k">Сумма контракта</div><div class="v">${rub(found.amount)}</div></div>
+          <div class="info"><div class="k">Статус</div><div class="v"><span class="badge ${statusClass(found.status)}">${found.status}</span></div></div>
+        </div>
+        <div class="desc">${found.description}</div>
+      `;
+      logAudit('Просмотр карточки закупки', `${found.id} - ${found.title}`);
+    }
+
+    function renderCard(){
+      const input = document.getElementById('cardSearchInput');
+      if (input && input.value.trim()) searchCardById();
+    }
+
+    function renderBars(){
+      const container = document.getElementById('analyticsMiniGrid');
+      if (!container) return;
+      const total = filtered.reduce((a,b)=>a+b.amount,0);
+      const competitive = filtered.filter(x => !x.singleSupplier).length;
+      const single = filtered.filter(x => x.singleSupplier).length;
+      const highRisk = filtered.filter(x => x.risk === 'Высокий').length;
+
+      const byAuthority = {};
+      filtered.forEach(item => byAuthority[item.customer] = (byAuthority[item.customer] || 0) + item.amount);
+      const topAuthority = Object.entries(byAuthority).sort((a,b)=>b[1]-a[1])[0];
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="mini-box"><div class="k">Общий объём расходов</div><div class="v">0 ₽</div></div>
+          <div class="mini-box"><div class="k">Конкурентные процедуры</div><div class="v">0</div></div>
+          <div class="mini-box"><div class="k">Единственный поставщик</div><div class="v">0</div></div>
+          <div class="mini-box"><div class="k">Высокий риск</div><div class="v">0</div></div>
+          <div class="mini-box"><div class="k">Крупнейший заказчик</div><div class="v">-</div></div>
+        `;
+        const summary = document.getElementById('analyticsSummary');
+        if (summary) {
+          summary.className = 'empty-box';
+          summary.innerHTML = 'В системе пока нет размещённых закупок. Аналитика появится после добавления первых записей.';
+        }
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="mini-box"><div class="k">Общий объём расходов</div><div class="v">${rub(total)}</div></div>
+        <div class="mini-box"><div class="k">Конкурентные процедуры</div><div class="v">${competitive}</div></div>
+        <div class="mini-box"><div class="k">Единственный поставщик</div><div class="v">${single}</div></div>
+        <div class="mini-box"><div class="k">Высокий риск</div><div class="v">${highRisk}</div></div>
+        <div class="mini-box"><div class="k">Крупнейший заказчик</div><div class="v">${topAuthority ? topAuthority[0] : '-'}</div></div>
+      `;
+
+      const summary = document.getElementById('analyticsSummary');
+      if (summary) {
+        summary.className = 'empty-box';
+        summary.innerHTML = `
+          Всего в отображаемой выборке: <strong>${filtered.length}</strong> закупок.<br>
+          Общий объём расходов: <strong>${rub(total)}</strong>.<br>
+          Процедур с единственным поставщиком: <strong>${single}</strong>.<br>
+          Закупок высокого риска: <strong>${highRisk}</strong>.<br>
+          Крупнейший заказчик: <strong>${topAuthority ? topAuthority[0] : '-'}</strong>.
+        `;
+      }
+    }
+
+    function renderStructure(){
+      return;
+    }
+
+    function renderCustomers(){
+      return;
+    }
+
+    function renderSession(){
+      const authBadge = document.getElementById('authBadge');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const createTabBtn = document.querySelector('.tab[data-tab="create"]');
+      const createNavBtn = document.getElementById('createNavBtn');
+      const reviewNavBtn = document.getElementById('reviewNavBtn');
+      const creatorNavBtn = document.getElementById('creatorNavBtn');
+      const supportNavBtn = document.getElementById('supportNavBtn');
+      const adminBanner = document.getElementById('adminBanner');
+      const creatorBanner = document.getElementById('creatorBanner');
+
+      if(!session){
+        document.getElementById('sessionUser').textContent = 'Гостевой режим просмотра';
+        document.getElementById('sessionMeta').textContent =
+          'Просмотр реестра и аналитики доступен без авторизации. Для размещения закупки необходимо выполнить вход в систему.';
+        document.getElementById('placementAuthorityNote').textContent =
+          'Для размещения закупки необходимо выполнить вход в систему от имени соответствующего органа государственной власти.';
+        if (authBadge) authBadge.classList.add('hidden');
+        if (logoutBtn) logoutBtn.classList.add('hidden');
+        if (createTabBtn) createTabBtn.classList.add('hidden');
+        if (createNavBtn) createNavBtn.classList.add('hidden');
+        if (reviewNavBtn) reviewNavBtn.classList.add('hidden');
+        if (creatorNavBtn) creatorNavBtn.classList.add('hidden');
+        if (supportNavBtn) supportNavBtn.classList.add('hidden');
+        if (adminBanner) adminBanner.textContent = 'Только администратор может просматривать и утверждать закупки в этом разделе.';
+        if (creatorBanner) creatorBanner.textContent = 'Раздел доступен только пользователю с правами создателя сайта.';
+        if (document.getElementById('create').classList.contains('active') || document.getElementById('review').classList.contains('active') || document.getElementById('creator').classList.contains('active') || document.getElementById('support').classList.contains('active')) activateTab('overview');
+        return;
+      }
+
+      if (session.isBlocked) {
+        logout();
+        return;
+      }
+
+      document.getElementById('sessionUser').textContent = session.fullName;
+      document.getElementById('sessionMeta').textContent =
+        `Орган государственной власти: ${session.authority}. Доступ к размещению закупок осуществляется исключительно от имени указанного органа.${session.isAdmin ? ' Уровень доступа: администратор системы.' : ''}${session.isCreator ? ' Уровень доступа: создатель сайта.' : ''}`;
+      document.getElementById('placementAuthorityNote').textContent =
+        `Текущая публикация будет размещена от имени органа: ${session.authority}. Ответственное должностное лицо: ${session.fullName}.`;
+      if (authBadge) authBadge.classList.remove('hidden');
+      if (logoutBtn) logoutBtn.classList.remove('hidden');
+      if (createTabBtn) createTabBtn.classList.remove('hidden');
+      if (createNavBtn) createNavBtn.classList.remove('hidden');
+      if (reviewNavBtn) session.isAdmin ? reviewNavBtn.classList.remove('hidden') : reviewNavBtn.classList.add('hidden');
+      if (creatorNavBtn) session.isCreator ? creatorNavBtn.classList.remove('hidden') : creatorNavBtn.classList.add('hidden');
+      if (supportNavBtn) (session.authority === 'Комитет финансов Санкт-Петербурга' || session.isCreator) ? supportNavBtn.classList.remove('hidden') : supportNavBtn.classList.add('hidden');
+      if (adminBanner) {
+        adminBanner.textContent = session.isAdmin
+          ? 'Вы вошли как администратор. Доступно подтверждение, блокировка и изменение статусов размещённых закупок.'
+          : 'Раздел проверки закупок доступен только пользователям с административными полномочиями.';
+      }
+      if (creatorBanner) {
+        creatorBanner.textContent = session.isCreator
+          ? 'Вы вошли с правами создателя сайта. Доступно ограничение доступа и контроль профилей.'
+          : 'Раздел доступен только пользователю с правами создателя сайта.';
+      }
+      if (!session.isAdmin && document.getElementById('review').classList.contains('active')) activateTab('overview');
+      if (!session.isCreator && document.getElementById('creator').classList.contains('active')) activateTab('overview');
+    }
+
+    function openLogin(){
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLogin(){
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.body.style.overflow = '';
+      showMessage('loginMessage', '', 'info');
+    }
+
+    function renderAll(){
+      renderMetrics();
+      renderTable();
+      renderCard();
+      renderBars();
+      renderStructure();
+      renderCustomers();
+      renderSession();
+      renderReview();
+      renderCreatorAccess();
+      renderSupport();
+      renderMyFeedback();
+      renderCreatorAudit();
+    }
+
+    function activateTab(tabId){
+      document.querySelectorAll('.tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+      document.querySelectorAll('.navbtn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+      document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('active', sec.id === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+
+    function loadAuditLog(){
+      try{
+        return JSON.parse(localStorage.getItem('portal_audit_log') || '[]');
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveAuditLog(items){
+      localStorage.setItem('portal_audit_log', JSON.stringify(items.slice(0, 300)));
+    }
+
+    function logAudit(action, details = ''){
+      const log = loadAuditLog();
+      const now = new Date();
+      const entry = {
+        timeMsk: now.toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }),
+        action,
+        details,
+        user: session ? `${session.fullName} (${session.authority})` : 'Гость'
+      };
+      log.unshift(entry);
+      saveAuditLog(log);
+    }
+
+    function loadSiteStats(){
+      try{
+        return JSON.parse(localStorage.getItem('portal_site_stats') || '{"visits":0,"sessions":[]}');
+      }catch(e){
+        return { visits:0, sessions:[] };
+      }
+    }
+
+    function saveSiteStats(stats){
+      localStorage.setItem('portal_site_stats', JSON.stringify(stats));
+    }
+
+    function startVisitTracking(){
+      const stats = loadSiteStats();
+      stats.visits += 1;
+      const sessionItem = {
+        startedAt: new Date().toISOString(),
+        user: session ? `${session.fullName} (${session.authority})` : 'Гость',
+        minutes: 0
+      };
+      stats.sessions.unshift(sessionItem);
+      saveSiteStats(stats);
+
+      window.__portalVisitStartedAt = Date.now();
+      window.addEventListener('beforeunload', () => {
+        const updated = loadSiteStats();
+        if (updated.sessions && updated.sessions[0]) {
+          updated.sessions[0].minutes = Math.max(1, Math.round((Date.now() - window.__portalVisitStartedAt) / 60000));
+          saveSiteStats(updated);
+        }
+      });
+    }
+
+
+    function getGuestToken(){
+      let token = localStorage.getItem('portal_guest_token');
+      if (!token) {
+        token = 'GST-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+        localStorage.setItem('portal_guest_token', token);
+      }
+      return token;
+    }
+
+    function getCurrentFeedbackIdentity(){
+      if (session) {
+        return { type: 'profile', fullName: session.fullName, authority: session.authority };
+      }
+      return { type: 'guest', guestToken: getGuestToken() };
+    }
+
+    function ticketBelongsToCurrentUser(ticket){
+      const current = getCurrentFeedbackIdentity();
+      if (current.type === 'profile') {
+        return ticket.ownerType === 'profile' && ticket.fullName === current.fullName && ticket.authority === current.authority;
+      }
+      return ticket.ownerType === 'guest' && ticket.guestToken === current.guestToken;
+    }
+
+    function renderMyFeedback(){
+      const list = document.getElementById('myFeedbackList');
+      const panel = document.getElementById('myFeedbackPanel');
+      const nameInput = document.getElementById('feedbackName');
+      if (!list || !panel) return;
+
+      if (session) {
+        if (nameInput) nameInput.value = session.fullName;
+      }
+
+      const tickets = loadFeedbackTickets().filter(ticketBelongsToCurrentUser);
+      list.innerHTML = '';
+
+      if (!tickets.length) {
+        panel.className = 'empty-box';
+        panel.textContent = 'У вас пока нет обращений в поддержку.';
+        return;
+      }
+
+      tickets.forEach((ticket, idx) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-head">
+            <div class="review-title">${ticket.topic}</div>
+            <span class="badge ${ticket.closed ? 'status-done' : 'status-review'}">${ticket.closed ? 'Закрыто' : 'Открыто'}</span>
+          </div>
+          <div class="review-meta">
+            Номер: ${ticket.id}<br>
+            Время: ${ticket.timeMsk}
+          </div>
+        `;
+        div.onclick = () => {
+          logAudit('Открытие обращения поддержки', ticket.id + ' - ' + ticket.topic);
+          panel.className = '';
+          panel.innerHTML = `
+            <div class="info" style="margin-bottom:12px">
+              <div class="k">Тема обращения</div>
+              <div class="v">${ticket.topic}</div>
+            </div>
+            <div class="desc" style="margin-top:0">${ticket.text}</div>
+            <div class="review-list" style="margin-top:14px">
+              ${(ticket.messages || []).map(m => `
+                <div class="review-item">
+                  <div class="review-head">
+                    <div class="review-title">${m.author}</div>
+                    <span class="badge ${m.role === 'support' ? 'status-run' : 'status-closed'}">${m.role === 'support' ? 'Поддержка' : 'Заявитель'}</span>
+                  </div>
+                  <div class="review-meta">${m.timeMsk}</div>
+                  <div style="margin-top:8px; line-height:1.6">${m.text}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        };
+        list.appendChild(div);
+        if (idx == 0) div.click();
+      });
+    }
+
+    function loadFeedbackTickets(){
+      try{
+        return JSON.parse(localStorage.getItem('portal_feedback_tickets') || '[]');
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveFeedbackTickets(items){
+      localStorage.setItem('portal_feedback_tickets', JSON.stringify(items));
+    }
+
+    function renderSupport(){
+      const list = document.getElementById('supportTicketsList');
+      const panel = document.getElementById('supportChatPanel');
+      if (!list || !panel) return;
+
+      if (!session || !(session.authority === 'Комитет финансов Санкт-Петербурга' || session.isCreator)) {
+        list.innerHTML = '';
+        panel.className = 'empty-box';
+        panel.textContent = 'Чат поддержки доступен только Комитету финансов и создателю сайта.';
+        return;
+      }
+
+      const tickets = loadFeedbackTickets();
+      if (!tickets.length){
+        list.innerHTML = '';
+        panel.className = 'empty-box';
+        panel.textContent = 'Обращений в поддержку пока нет.';
+        return;
+      }
+
+      list.innerHTML = '';
+      tickets.forEach((ticket, idx) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-head">
+            <div class="review-title">${ticket.topic}</div>
+            <span class="badge ${ticket.closed ? 'status-done' : 'status-review'}">${ticket.closed ? 'Закрыто' : 'Открыто'}</span>
+          </div>
+          <div class="review-meta">
+            От: ${ticket.name}<br>
+            Орган: ${ticket.authority}<br>
+            Время: ${ticket.timeMsk}
+          </div>
+        `;
+        div.onclick = () => {
+          panel.className = '';
+          panel.innerHTML = `
+            <div class="info" style="margin-bottom:12px">
+              <div class="k">Обращение</div>
+              <div class="v">${ticket.topic}</div>
+            </div>
+            <div class="desc" style="margin-top:0">${ticket.text}</div>
+            <div class="review-list" style="margin-top:14px; margin-bottom:14px">
+              ${(ticket.messages || []).map(m => `
+                <div class="review-item">
+                  <div class="review-head">
+                    <div class="review-title">${m.author}</div>
+                    <span class="badge ${m.role === 'support' ? 'status-run' : 'status-closed'}">${m.role === 'support' ? 'Поддержка' : 'Пользователь'}</span>
+                  </div>
+                  <div class="review-meta">${m.timeMsk}</div>
+                  <div style="margin-top:8px; line-height:1.6">${m.text}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="field">
+              <label class="label" for="supportReplyText">Ответ</label>
+              <textarea id="supportReplyText" placeholder="Введите сообщение в чат поддержки"></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="sendSupportReplyBtn">Отправить ответ</button>
+              <button class="btn" id="closeTicketBtn">${ticket.closed ? 'Открыть снова' : 'Закрыть обращение'}</button>
+            </div>
+          `;
+          document.getElementById('sendSupportReplyBtn').onclick = () => {
+            const txt = document.getElementById('supportReplyText').value.trim();
+            if (!txt) return;
+            const items = loadFeedbackTickets();
+            const current = items.find(x => x.id === ticket.id);
+            if (!current) return;
+            current.messages = current.messages || [];
+            current.messages.push({
+              author: session.fullName,
+              role: 'support',
+              text: txt,
+              timeMsk: new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })
+            });
+            saveFeedbackTickets(items);
+            logAudit('Ответ в чате поддержки', ticket.topic);
+            renderSupport();
+            renderMyFeedback();
+            div.click();
+          };
+          document.getElementById('closeTicketBtn').onclick = () => {
+            const items = loadFeedbackTickets();
+            const current = items.find(x => x.id === ticket.id);
+            if (!current) return;
+            current.closed = !current.closed;
+            saveFeedbackTickets(items);
+            logAudit('Изменение статуса обращения', `${ticket.topic}: ${current.closed ? 'закрыто' : 'открыто'}`);
+            renderSupport();
+            renderMyFeedback();
+            div.click();
+          };
+        };
+        list.appendChild(div);
+        if (idx === 0) div.click();
+      });
+    }
+
+    function renderCreatorAudit(){
+      const statsGrid = document.getElementById('auditStatsGrid');
+      const logList = document.getElementById('auditLogList');
+      if (!statsGrid || !logList) return;
+
+      if (!session || !session.isCreator){
+        statsGrid.innerHTML = '';
+        logList.innerHTML = '';
+        return;
+      }
+
+      const stats = loadSiteStats();
+      const tickets = loadFeedbackTickets();
+      const profiles = loadKnownProfiles();
+      const audit = loadAuditLog();
+
+      statsGrid.innerHTML = `
+        <div class="mini-box"><div class="k">Всего посещений сайта</div><div class="v">${stats.visits || 0}</div></div>
+        <div class="mini-box"><div class="k">Зарегистрированных профилей</div><div class="v">${profiles.length}</div></div>
+        <div class="mini-box"><div class="k">Обращений в поддержку</div><div class="v">${tickets.length}</div></div>
+        <div class="mini-box"><div class="k">Записей аудита</div><div class="v">${audit.length}</div></div>
+        <div class="mini-box"><div class="k">Последняя активность</div><div class="v">${audit[0] ? audit[0].timeMsk : '-'}</div></div>
+      `;
+
+      logList.innerHTML = '';
+      if (!audit.length){
+        logList.innerHTML = '<div class="empty-box">Записи аудита пока отсутствуют.</div>';
+        return;
+      }
+
+      audit.slice(0, 20).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-head">
+            <div class="review-title">${item.action}</div>
+            <span class="badge status-closed">${item.timeMsk}</span>
+          </div>
+          <div class="review-meta">Пользователь: ${item.user}</div>
+          <div style="margin-top:8px; line-height:1.6">${item.details || 'Без дополнительного описания'}</div>
+        `;
+        logList.appendChild(div);
+      });
+    }
+
+    function saveSession(){
+      if (!session || session.isBlocked) {
+        localStorage.removeItem('portal_session');
+        return;
+      }
+      localStorage.setItem('portal_session', JSON.stringify(session));
+    }
+
+    function restoreSession(){
+      try{
+        const raw = localStorage.getItem('portal_session');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const authority = authorities.find(a => a.name === parsed.authority && a.code === parsed.code);
+        if (!authority) return;
+        session = {
+          fullName: parsed.fullName,
+          authority: authority.name,
+          code: authority.code,
+          isAdmin: !!authority.isAdmin,
+          isCreator: !!authority.isCreator,
+          isBlocked: isProfileBlocked(parsed.authority, parsed.fullName)
+        };
+      }catch(e){}
+    }
+
+    function login(){
+      const fullName = document.getElementById('fullName').value.trim();
+      const authority = document.getElementById('authoritySelect').value;
+      const code = document.getElementById('accessCode').value.trim();
+      const record = authorities.find(a => a.name === authority && a.code === code);
+
+      if (!fullName || fullName.split(' ').length < 2) {
+        showMessage('loginMessage', 'Укажите ФИО должностного лица корректно.', 'error');
+        return;
+      }
+      if (!/^\d{6}$/.test(code)) {
+        showMessage('loginMessage', 'Код доступа должен состоять ровно из 6 цифр.', 'error');
+        return;
+      }
+      if (!record) {
+        showMessage('loginMessage', 'Неверный код доступа для выбранного органа власти. Вход отклонён.', 'error');
+        return;
+      }
+
+      if (isProfileBlocked(record.name, fullName)) {
+        showMessage('loginMessage', 'Доступ этого профиля ограничен. Вход в систему отклонён.', 'error');
+        return;
+      }
+
+      const remember = document.getElementById('rememberSession').checked;
+      session = { fullName, authority: record.name, code, isAdmin: !!record.isAdmin, isCreator: !!record.isCreator, isBlocked: false };
+      registerProfile(session);
+      if (remember) saveSession(); else localStorage.removeItem('portal_session');
+      showMessage('loginMessage', `Доступ подтверждён. Вход выполнен от имени органа: ${authority}.`, 'success');
+      logAudit('Вход в систему', `${fullName} - ${record.name}`);
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.body.style.overflow = '';
+      renderAll();
+    }
+
+    function logout(){
+      logAudit('Выход из системы', session ? `${session.fullName} - ${session.authority}` : '-');
+      session = null;
+      localStorage.removeItem('portal_session');
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('fullName').value = '';
+      document.getElementById('accessCode').value = '';
+      showMessage('loginMessage', '', 'info');
+      renderAll();
+    }
+
+    function formatDateRu(text){
+      return (text || '').trim();
+    }
+
+    function nextPurchaseId(){
+      const nums = purchases
+        .map(p => parseInt((p.id.split('-').pop() || '0'), 10))
+        .filter(n => !isNaN(n));
+      const next = (Math.max(...nums, 0) + 1).toString().padStart(3, '0');
+      return `44-2026-${next}`;
+    }
+
+    function autoRisk(amount, method){
+      let score = 0;
+      if (Number(amount) >= 300000000) score += 3;
+      else if (Number(amount) >= 150000000) score += 2;
+      else if (Number(amount) >= 70000000) score += 1;
+
+      if (method === 'Закупка у единственного поставщика') score += 3;
+      else if (method === 'Открытый конкурс') score += 1;
+
+      if (score >= 5) return 'Высокий';
+      if (score >= 3) return 'Средний';
+      return 'Низкий';
+    }
+
+    function clearCreateForm(resetPreview = true){
+      const ids = ['purchaseTitle','purchaseSupplier','purchaseAmount','purchaseDate','purchaseFunding','purchaseDescription'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+
+      const methodEl = document.getElementById('purchaseMethod');
+      if (methodEl) methodEl.value = 'Электронный аукцион';
+
+      if (resetPreview) {
+        showMessage('createMessage', '', 'info');
+        document.getElementById('createPreview').textContent = 'После размещения закупка автоматически появится в реестре, карточке и аналитике финансового контроля.';
+      }
+    }
+
+    function submitPurchase(){
+      if(!session){
+        showMessage('createMessage', 'Сначала необходимо выполнить авторизованный вход в систему.', 'error');
+        return;
+      }
+
+      const title = document.getElementById('purchaseTitle').value.trim();
+      const supplier = document.getElementById('purchaseSupplier').value.trim();
+      const amount = Number((document.getElementById('purchaseAmount').value || '').replace(/\s+/g,'').replace(',', '.'));
+      const date = document.getElementById('purchaseDate').value;
+      const method = document.getElementById('purchaseMethod').value;
+      const funding = document.getElementById('purchaseFunding').value.trim() || 'Бюджет Санкт-Петербурга';
+      const description = document.getElementById('purchaseDescription').value.trim() || 'Описание закупки не указано.';
+
+      if (!title || !supplier || !amount || !date || !method) {
+        showMessage('createMessage', 'Заполните обязательные поля: наименование, поставщик, сумма, дата и способ закупки.', 'error');
+        return;
+      }
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        showMessage('createMessage', 'Укажите корректную сумму расходов больше нуля.', 'error');
+        return;
+      }
+
+      const risk = autoRisk(amount, method);
+      const item = {
+        id: nextPurchaseId(),
+        title,
+        customer: session.authority,
+        supplier,
+        amount,
+        status: 'На рассмотрении',
+        method,
+        funding,
+        date: formatDateRu(date),
+        risk,
+        singleSupplier: method === 'Закупка у единственного поставщика',
+        description,
+        reviewComment: ''
+      };
+
+      purchases.unshift(item);
+      selectedId = item.id;
+      fillSectorFilter();
+      applyFilters();
+      activateTab('registry');
+
+      clearCreateForm(false);
+      showMessage('createMessage', `Карточка закупки ${item.id} успешно размещена от имени органа «${session.authority}».`, 'success');
+      logAudit('Размещение закупки', `${item.id} - ${item.title}`);
+      document.getElementById('createPreview').innerHTML = `
+        <strong>Закупка успешно размещена.</strong><br>
+        Номер карточки: ${item.id}<br>
+        Орган: ${item.customer}<br>
+        Сумма: ${rub(item.amount)}<br>
+        Уровень риска, определённый системой: ${item.risk}
+      `;
+    }
+
+
+
+    function getReviewCandidates(){
+      return purchases.filter(item => item.status === 'На рассмотрении' || item.status === 'Исполняется' || item.status === 'Исполнен' || item.status === 'Заблокирована');
+    }
+
+    function renderReview(){
+      const list = document.getElementById('reviewList');
+      const panel = document.getElementById('reviewPanel');
+      if (!list || !panel) return;
+
+      if (!session || !session.isAdmin){
+        list.innerHTML = '';
+        panel.className = 'empty-box';
+        panel.textContent = 'Раздел проверки закупок доступен только администратору системы.';
+        return;
+      }
+
+      const items = getReviewCandidates();
+      if (!reviewSelectedId && items[0]) reviewSelectedId = items[0].id;
+      if (!items.find(i => i.id === reviewSelectedId) && items[0]) reviewSelectedId = items[0].id;
+
+      list.innerHTML = '';
+      if (!items.length){
+        panel.className = 'empty-box';
+        panel.textContent = 'Закупки для проверки отсутствуют.';
+        return;
+      }
+
+      items.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'review-item' + (item.id === reviewSelectedId ? ' active' : '');
+        div.innerHTML = `
+          <div class="review-head">
+            <div class="review-title">${item.title}</div>
+            <span class="badge ${statusClass(item.status)}">${item.status}</span>
+          </div>
+          <div class="review-meta">
+            Номер: ${item.id}<br>
+            Орган: ${item.customer}<br>
+            Сумма: ${rub(item.amount)}<br>
+            Риск: ${item.risk}
+          </div>
+        `;
+        div.onclick = () => {
+          reviewSelectedId = item.id;
+          renderReview();
+        };
+        list.appendChild(div);
+      });
+
+      const current = items.find(i => i.id === reviewSelectedId) || items[0];
+      panel.className = '';
+      panel.innerHTML = `
+        <div class="info" style="margin-bottom:12px">
+          <div class="k">Наименование закупки</div>
+          <div class="v">${current.title}</div>
+        </div>
+        <div class="info" style="margin-bottom:12px">
+          <div class="k">Орган / заказчик</div>
+          <div class="v">${current.customer}</div>
+        </div>
+        <div class="info" style="margin-bottom:12px">
+          <div class="k">Сумма / риск</div>
+          <div class="v">${rub(current.amount)} / ${current.risk}</div>
+        </div>
+        <div class="field">
+          <label class="label" for="adminStatusSelect">Статус закупки</label>
+          <select id="adminStatusSelect" class="status-select">
+            <option ${current.status === 'На рассмотрении' ? 'selected' : ''}>На рассмотрении</option>
+            <option ${current.status === 'Исполняется' ? 'selected' : ''}>Исполняется</option>
+            <option ${current.status === 'Заблокирована' ? 'selected' : ''}>Заблокирована</option>
+            <option ${current.status === 'Исполнен' ? 'selected' : ''}>Исполнен</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="adminReviewComment">Комментарий проверки</label>
+          <textarea id="adminReviewComment" placeholder="Например: Допущена к исполнению после проверки документов">${current.reviewComment || ''}</textarea>
+        </div>
+        <div class="actions" style="margin-top:6px">
+          <button class="btn primary" id="saveReviewBtn">Сохранить решение</button>
+        </div>
+      `;
+      document.getElementById('saveReviewBtn').onclick = () => {
+        const newStatus = document.getElementById('adminStatusSelect').value;
+        const comment = document.getElementById('adminReviewComment').value.trim();
+        current.status = newStatus;
+        current.reviewComment = comment;
+        logAudit('Решение по закупке', `${current.id}: статус изменён на ${newStatus}`);
+        renderAll();
+      };
+    }
+
+
+
+    function submitFeedback(){
+      const name = (document.getElementById('feedbackName').value || '').trim();
+      const authority = session ? session.authority : 'Гостевой режим';
+      const topic = (document.getElementById('feedbackTopic').value || '').trim();
+      const text = (document.getElementById('feedbackText').value || '').trim();
+
+      if (!name || !topic || !text){
+        showMessage('feedbackMessage', 'Заполните все поля обращения в поддержку.', 'error');
+        return;
+      }
+
+      const current = getCurrentFeedbackIdentity();
+      const tickets = loadFeedbackTickets();
+      const nowMsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
+      const ticket = {
+        id: 'SUP-' + String(Date.now()).slice(-8),
+        name,
+        fullName: name,
+        authority,
+        topic,
+        text,
+        timeMsk: nowMsk,
+        closed: false,
+        ownerType: current.type,
+        guestToken: current.guestToken || null,
+        messages: [{
+          author: name,
+          role: 'user',
+          text,
+          timeMsk: nowMsk
+        }]
+      };
+      tickets.unshift(ticket);
+      saveFeedbackTickets(tickets);
+      showMessage('feedbackMessage', `Обращение ${ticket.id} успешно отправлено в поддержку.`, 'success');
+      if (!session) {
+        document.getElementById('feedbackName').value = '';
+      }
+      document.getElementById('feedbackTopic').value = '';
+      document.getElementById('feedbackText').value = '';
+      logAudit('Отправка обращения в поддержку', `${ticket.id} - ${ticket.topic}`);
+      renderSupport();
+      renderMyFeedback();
+    }
+
+    function runStartupDiagnostics(){
+      const requiredIds = [
+        'searchInput','sectorSelect','tableBody','purchaseTitle','purchaseSupplier','purchaseAmount',
+        'purchaseDate','purchaseMethod','purchaseFunding','purchaseDescription',
+        'submitPurchaseBtn','clearPurchaseBtn','reviewList','reviewPanel','cardSearchInput','sendFeedbackBtn','supportTicketsList','supportChatPanel','auditLogList','myFeedbackList','myFeedbackPanel'
+      ];
+      const missing = requiredIds.filter(id => !document.getElementById(id));
+      if (missing.length) {
+        console.warn('Отсутствуют элементы интерфейса:', missing);
+      }
+    }
+
+
+    function loadKnownProfiles(){
+      try{
+        return JSON.parse(localStorage.getItem('portal_known_profiles') || '[]');
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveKnownProfiles(profiles){
+      localStorage.setItem('portal_known_profiles', JSON.stringify(profiles));
+    }
+
+    function registerProfile(profile){
+      const profiles = loadKnownProfiles();
+      const idx = profiles.findIndex(p => p.authority === profile.authority && p.fullName === profile.fullName);
+      const next = {
+        authority: profile.authority,
+        fullName: profile.fullName,
+        isBlocked: false,
+        lastLoginAt: new Date().toLocaleString('ru-RU')
+      };
+      if (idx >= 0) profiles[idx] = { ...profiles[idx], ...next };
+      else profiles.unshift(next);
+      saveKnownProfiles(profiles);
+    }
+
+    function updateProfileBlock(authority, fullName, isBlocked){
+      const profiles = loadKnownProfiles();
+      const idx = profiles.findIndex(p => p.authority === authority && p.fullName === fullName);
+      if (idx >= 0) {
+        profiles[idx].isBlocked = isBlocked;
+        saveKnownProfiles(profiles);
+      }
+      if (session && session.authority === authority && session.fullName === fullName) {
+        session.isBlocked = isBlocked;
+        saveSession();
+      }
+    }
+
+    function isProfileBlocked(authority, fullName){
+      return loadKnownProfiles().some(p => p.authority === authority && p.fullName === fullName && p.isBlocked);
+    }
+
+    function renderCreatorAccess(){
+      const list = document.getElementById('creatorUsersList');
+      const panel = document.getElementById('creatorPanel');
+      if (!list || !panel) return;
+
+      if (!session || !session.isCreator){
+        list.innerHTML = '';
+        panel.className = 'empty-box';
+        panel.textContent = 'Раздел доступен только пользователю с правами создателя сайта.';
+        return;
+      }
+
+      const profiles = loadKnownProfiles().filter(p => !(p.authority === session.authority && p.fullName === session.fullName));
+      list.innerHTML = '';
+      if (!profiles.length){
+        panel.className = 'empty-box';
+        panel.textContent = 'Пока нет зарегистрированных профилей для контроля доступа.';
+        return;
+      }
+
+      profiles.forEach((profile, idx) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-head">
+            <div class="review-title">${profile.fullName}</div>
+            <span class="badge ${profile.isBlocked ? 'status-blocked' : 'status-done'}">${profile.isBlocked ? 'Заблокирован' : 'Активен'}</span>
+          </div>
+          <div class="review-meta">
+            Орган: ${profile.authority}<br>
+            Последний вход: ${profile.lastLoginAt || '-'}
+          </div>
+        `;
+        div.onclick = () => {
+          panel.className = '';
+          panel.innerHTML = `
+            <div class="info" style="margin-bottom:12px">
+              <div class="k">Профиль</div>
+              <div class="v">${profile.fullName}</div>
+            </div>
+            <div class="info" style="margin-bottom:12px">
+              <div class="k">Орган</div>
+              <div class="v">${profile.authority}</div>
+            </div>
+            <div class="info" style="margin-bottom:12px">
+              <div class="k">Текущий статус доступа</div>
+              <div class="v">${profile.isBlocked ? 'Заблокирован' : 'Активен'}</div>
+            </div>
+            <div class="actions">
+              <button class="btn ${profile.isBlocked ? '' : 'primary'}" id="blockBtn">${profile.isBlocked ? 'Оставить блокировку' : 'Заблокировать профиль'}</button>
+              <button class="btn" id="unblockBtn">Разблокировать профиль</button>
+            </div>
+          `;
+          document.getElementById('blockBtn').onclick = () => {
+            updateProfileBlock(profile.authority, profile.fullName, true);
+            renderCreatorAccess();
+          };
+          document.getElementById('unblockBtn').onclick = () => {
+            updateProfileBlock(profile.authority, profile.fullName, false);
+            renderCreatorAccess();
+          };
+        };
+        list.appendChild(div);
+        if (idx === 0 && panel.classList.contains('empty-box')) div.click();
+      });
+    }
+
+    function setMode(mode){
+      document.body.classList.remove('mobile-mode', 'desktop-mode');
+      document.body.classList.add(mode === 'mobile' ? 'mobile-mode' : 'desktop-mode');
+      localStorage.setItem('portal_mode', mode);
+    }
+
+    function chooseAutoMode(){
+      const isMobile = window.innerWidth <= 820 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      setMode(isMobile ? 'mobile' : 'desktop');
+    }
+
+    function initResponsiveMode(){
+      const saved = localStorage.getItem('portal_mode');
+      if (saved === 'mobile' || saved === 'desktop') {
+        const isStillMobile = window.innerWidth <= 820 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        setMode(isStillMobile ? 'mobile' : saved);
+      } else {
+        chooseAutoMode();
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+    document.querySelectorAll('.navbtn').forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+    document.getElementById('loginBtn').addEventListener('click', login);
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+    document.getElementById('openLoginBtn').addEventListener('click', openLogin);
+    document.getElementById('closeLoginBtn').addEventListener('click', closeLogin);
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('sectorSelect').addEventListener('change', applyFilters);
+    document.getElementById('submitPurchaseBtn').addEventListener('click', submitPurchase);
+    document.getElementById('clearPurchaseBtn').addEventListener('click', clearCreateForm);
+    document.getElementById('cardSearchInput').addEventListener('input', searchCardById);
+    document.getElementById('sendFeedbackBtn').addEventListener('click', submitFeedback);
+
+    document.getElementById('accessCode').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^\d]/g, '').slice(0,6);
+    });
+
+    fillAuthorities();
+    fillSectorFilter();
+    restoreSession();
+    renderAll();
+    initResponsiveMode();
+    runStartupDiagnostics();
+    startVisitTracking();
+    logAudit('Открытие сайта', window.location.pathname);
+    window.addEventListener('resize', chooseAutoMode);
+  </script>
+</body>
+</html>
